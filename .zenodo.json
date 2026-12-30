@@ -1,0 +1,46 @@
+{
+  "title": "An EPTAS and running time lower bounds for offline dynamic storage allocation in Lean 4",
+  "creators": [
+    {
+      "name": "Jansen, Klaus",
+      "affiliation": "Kiel University",
+      "orcid": "0000-0001-8358-6796"
+    },
+    {
+      "name": "Mömke, Tobias",
+      "affiliation": "University of Augsburg",
+      "orcid": "0000-0002-2509-6972"
+    }
+  ],
+  "description": "In offline dynamic storage allocation, each request occupies a contiguous block of memory at a fixed address throughout its lifetime. The goal is to minimize the total memory required. This Lean 4 development proves a deterministic efficient polynomial-time approximation scheme for rational inputs. It verifies the bit complexity on a multitape Turing machine and a nearly linear dependence on input length for fixed accuracy on a binary random access machine. It also proves two reductions to integer heights and a sharper bound for small requests. A reduction from SAT gives a gap above the peak load and yields running time lower bounds under the Satisfiability Hypothesis. The repository includes standalone theorem statements, proofs, regression tests and an axiom audit.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "dynamic storage allocation",
+    "approximation algorithms",
+    "efficient polynomial-time approximation schemes",
+    "running time lower bounds",
+    "computational complexity",
+    "formal verification",
+    "Lean 4"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Augsburg-Kiel-Research/dsa-lean",
+      "relation": "isVersionOf",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://hexagonmath.org/2612.11505v1",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://hexagonmath.org/2612.12533v1",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}

@@ -1,11 +1,24 @@
 cff-version: 1.2.0
 type: software
-message: "Please cite the version of the Lean formalization you use. For Theorems 1–5, please also cite the paper listed under references."
-title: "Lean formalization of Offline dynamic storage allocation: an EPTAS and running time lower bounds"
+message: "Please cite the version of the Lean formalization you use and the relevant paper or papers listed below."
+title: "An EPTAS and running time lower bounds for offline dynamic storage allocation in Lean 4"
+abstract: >-
+  In offline dynamic storage allocation, each request occupies a contiguous
+  block of memory at a fixed address throughout its lifetime. The goal is to
+  minimize the total memory required. This Lean 4 development proves a
+  deterministic efficient polynomial-time approximation scheme for rational
+  inputs. It verifies the bit complexity on a multitape Turing machine and
+  a nearly linear dependence on input length for fixed accuracy on a binary
+  random access machine. It also proves two reductions to integer heights
+  and a sharper bound for small requests. A reduction from SAT gives a gap
+  above the peak load and yields running time lower bounds under the
+  Satisfiability Hypothesis. The repository includes standalone theorem
+  statements, proofs, regression tests and an axiom audit.
 authors:
   - family-names: Jansen
     given-names: Klaus
     affiliation: Kiel University
+    orcid: "https://orcid.org/0000-0001-8358-6796"
   - family-names: Mömke
     given-names: Tobias
     affiliation: University of Augsburg
@@ -25,7 +38,23 @@ references:
     year: 2026
     date-published: "2026-12-29"
     url: "https://hexagonmath.org/2612.11505v1"
+  - type: article
+    title: "Running time lower bounds for approximation schemes for dynamic storage allocation"
+    authors:
+      - family-names: Jansen
+        given-names: Klaus
+      - family-names: Mömke
+        given-names: Tobias
+    collection-title: Hexagon
+    number: "2612.12533v1"
+    year: 2026
+    date-published: "2026-12-30"
+    url: "https://hexagonmath.org/2612.12533v1"
 keywords:
   - dynamic storage allocation
   - approximation algorithms
+  - efficient polynomial-time approximation schemes
+  - running time lower bounds
+  - computational complexity
+  - formal verification
   - Lean 4
