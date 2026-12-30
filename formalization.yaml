@@ -1,0 +1,156 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Offline dynamic storage allocation: an EPTAS and running time lower bounds"
+  authors: ["Klaus Jansen", "Tobias Mömke"]
+  responsible_maintainers: ["Tobias Mömke"]
+  license: Apache-2.0
+  description: >-
+    Each request needs a contiguous block of memory at a fixed address
+    throughout its lifetime. We minimize the total height needed to serve
+    all n requests. For rational input and rational 0 < ε ≤ 1, a deterministic
+    multitape machine finds a feasible placement within a factor 1 + ε
+    of optimum. With d = ⌈1/ε⌉ and binary input length N, it takes
+    2^{2^{O(d log(2d))}} N^{O(1)} bit operations. A serial random access
+    machine achieves the same guarantee in
+    2^{2^{O(d log(2d))}} N log^{O(1)}(2+N) bit operations, including
+    the bit costs of addresses. Both algorithms permit integral bottoms
+    for integral heights. We also prove two reductions to integer
+    heights. The first uses at most n requests. The second uses at most
+    n² requests partitioned into a number of queues polynomial in d.
+    For nonempty instances, let x be the largest request height divided
+    by the peak simultaneous load L. A polynomial-time algorithm achieves
+    height at most L (1 + O((x log⁴(2/x))^{3/11})).
+    For a formula with three literal positions per clause and at least
+    one clause, we construct an integral instance that fits at its peak K
+    exactly when the formula is satisfiable. Recovering a matching from
+    a placement shows that, for bounded occurrences, a constant fraction
+    of unsatisfied clauses forces a relative gap of order 1/log K.
+    A constant-load variant preserves every feasible real height.
+    We also construct lists of m triples admitting a double cover in
+    which every matching misses at least ⌊m/4⌋ values in each coordinate.
+    For arbitrary CNF input, a polynomial-time binary
+    machine constructs an instance with a multiplicative gap
+    1 + c/log K between the satisfiable and unsatisfiable cases for
+    some absolute c > 0. Under the Satisfiability Hypothesis, for each
+    fixed k ≥ 6, even instances with at most k distinct heights admit
+    no deterministic (1 + 1/d)-approximation in time
+    2^{O(d^{k/11})} N^{O(1)}. The bounded-error analogue holds under
+    the corresponding randomized hypothesis.
+classification:
+  arxiv: [cs.DS, math.CO]
+  msc2020: [68W25, 90C27, 03B35]
+sources:
+  - title: "Offline dynamic storage allocation: an EPTAS and bounds for small requests"
+    authors: ["Klaus Jansen", "Tobias Mömke"]
+    id: "https://hexagonmath.org/2612.11505v1"
+    type: paper
+    location: "Theorems 1–5, version 1, 29 December 2026"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      The README records the source digest. NOTES.md reproduces the authors’
+      account of independent, concurrent development and the later use
+      of Raman’s marking rule and space-release idea. The Lean proofs
+      follow the analysis in this version of Jansen and Mömke.
+  - title: "Offline dynamic storage allocation: an EPTAS and running time lower bounds"
+    authors: ["Klaus Jansen", "Tobias Mömke"]
+    type: paper
+    location: "Combined working draft of 30 December 2026, lower bounds and reductions"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      The SAT gap, basic formula gap, double cover, matching recovery
+      and threshold comparison are additional statements. The published v1
+      reference applies to the five algorithmic theorems only.
+related_formalizations:
+  - id: "https://github.com/Alimi-Moemke-Research/wtap-lean/tree/6df0fc79ac653f3561065491e1ebe4af4421e2c4"
+    relationship: adapts
+    note: >-
+      DSA/Machine.lean adapts the multitape time and space construction
+      from Uniform/Frontier/Tidy.lean, separating the accuracy parameter
+      from the polynomial in the input length.
+  - id: "https://github.com/cslib-community/cslib-frontier/tree/80378d1ddb624069d77b04fe37379d6533dbf08a"
+    relationship: adapts
+    note: >-
+      DSA/NearLinear adapts the near-linear reduction from SAT to
+      constant-gap 3SAT to the pinned Lean and CSLib versions. It uses
+      the existing verifier and proves agreement of the product checks.
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Lean 4.37.0, Mathlib, CSLib and CSLib Frontier
+      prompting_notes: >-
+        Under Tobias Mömke’s direction, AI agents developed the Lean
+        definitions, algorithms, proofs and tests, prepared the standalone
+        statements and compared them with the manuscript.
+  notes: >-
+    The paper separately discloses the use of ChatGPT Astra 6.2 and 6.3 in
+    obtaining the mathematical results.
+review:
+  status: agent-reviewed
+  notes: >-
+    Internal AI-assisted review covered the theorem statements, machine
+    models, fidelity to the paper and axiom dependencies. No independent
+    human review of the formalization is claimed.
+status:
+  scope: >-
+    Comparator covers Theorems 1–5 of v1 and five additional statements.
+    The formula gap includes both directions, assignment recovery and
+    constant load. The SAT comparison includes the polynomial-time
+    reduction from unrestricted CNF with the arithmetic PCP. The
+    full library build also checks the near-linear SAT reduction,
+    deterministic and bounded-error running time lower bounds under
+    their respective hypotheses, and the unconditional counterexample
+    to all three proposed local joining bounds. The implications for
+    faster search retain their stated hypotheses.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: DSA.Palomar.unrestricted
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: DSA.Palomar.integerReduction
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: DSA.Palomar.nearlyLinear
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: DSA.Palomar.queueReduction
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: DSA.Palomar.smallRequests
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: DSA.Palomar.matchingRecovery
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: DSA.Palomar.gapDecision
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: DSA.Palomar.doubleCover
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: DSA.Palomar.formulaGap
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: DSA.Palomar.satGap
+      file: Solution.lean
+      comparator_config: comparator.json
+fidelity:
+  divergences: >-
+    Theorem 1 and Theorem 3 include empty inputs and compare against all
+    feasible real placements. Theorems 2 and 4 concern nonempty inputs.
+    Their recovery machines read encoded rational bottoms. For an integer
+    instance, DSA.Reduction.real_input_floor shows that rounding down any
+    real placement preserves its guarantee. Theorem 4 gives a queue label
+    per request. Ordering each label class by start and then end gives
+    a queue. Theorem 3 uses a fixed serial network of integer RAM programs
+    with explicit bit costs, including a squared logarithmic factor for
+    multiplication, division and remainder. These are priced primitives.
+    The output uses a common dyadic unit, with flooring for integral
+    heights. Theorem 5 returns the empty list on empty input. For nonempty
+    input it states the additive excess bound to the eleventh power, using
+    the binary length of ⌊L/h⌋ for largest request height h.

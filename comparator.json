@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DSA.Palomar.unrestricted",
+    "DSA.Palomar.integerReduction",
+    "DSA.Palomar.nearlyLinear",
+    "DSA.Palomar.queueReduction",
+    "DSA.Palomar.smallRequests",
+    "DSA.Palomar.matchingRecovery",
+    "DSA.Palomar.gapDecision",
+    "DSA.Palomar.doubleCover",
+    "DSA.Palomar.formulaGap",
+    "DSA.Palomar.satGap"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

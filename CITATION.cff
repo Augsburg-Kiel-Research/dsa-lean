@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the version of the Lean formalization you use. For Theorems 1–5, please also cite the paper listed under references."
+title: "Lean formalization of Offline dynamic storage allocation: an EPTAS and running time lower bounds"
+authors:
+  - family-names: Jansen
+    given-names: Klaus
+    affiliation: Kiel University
+  - family-names: Mömke
+    given-names: Tobias
+    affiliation: University of Augsburg
+    orcid: "https://orcid.org/0000-0002-2509-6972"
+license: Apache-2.0
+repository-code: "https://github.com/Augsburg-Kiel-Research/dsa-lean"
+references:
+  - type: article
+    title: "Offline dynamic storage allocation: an EPTAS and bounds for small requests"
+    authors:
+      - family-names: Jansen
+        given-names: Klaus
+      - family-names: Mömke
+        given-names: Tobias
+    collection-title: Hexagon
+    number: "2612.11505v1"
+    year: 2026
+    date-published: "2026-12-29"
+    url: "https://hexagonmath.org/2612.11505v1"
+keywords:
+  - dynamic storage allocation
+  - approximation algorithms
+  - Lean 4

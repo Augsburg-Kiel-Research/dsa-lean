@@ -1,0 +1,55 @@
+Offline dynamic storage allocation
+Copyright 2026 Klaus Jansen and Tobias Mömke
+
+The source for Theorems 1–5 is Klaus Jansen and Tobias
+Mömke, "Offline dynamic storage allocation: an EPTAS and bounds for
+small requests", Hexagon 2612.11505v1, 29 December 2026.
+https://hexagonmath.org/2612.11505v1
+
+The lower bounds and the counterexample for joining are from the
+same authors' combined working draft, "Offline dynamic storage allocation:
+an EPTAS and running time lower bounds", 30 December 2026.
+
+The dated drafts and deposit record support independent, concurrent
+development of the two schemes. The faster analysis uses Raman's
+marking rule and the idea of releasing space from long requests, as
+described in the authors' manuscript. See NOTES.md for the chronology
+and citation. The Lean proofs are written independently.
+
+The machine framework in DSA/Machine.lean adapts the Apache-2.0
+multitape construction of Morteza Alimi, Jarosław Byrka and Tobias Mömke,
+Uniform/Frontier/Tidy.lean, from
+https://github.com/Alimi-Moemke-Research/wtap-lean/tree/6df0fc79ac653f3561065491e1ebe4af4421e2c4
+The modification tracks the parameter dependence separately from the
+polynomial in the input length.
+
+The binary encodings in Challenge.lean and Solution.lean adapt the
+sign-magnitude and rational encodings from IntBinary.lean and Rat.lean
+in CSLib Frontier, under Apache 2.0. Copyright (c) 2026 Samuel Schlesinger
+and Christian Reitwiessner. The authors include Karn Seth.
+https://github.com/cslib-community/cslib-frontier/tree/f18cfe4f675c142f9502e3cc33191ad2d4212ee0/CslibFrontier/Computability/Machines/Turing/MultiTape/Encodings
+The standalone versions use CSLib directly and prove injectivity by cases.
+
+The expander construction in DSA/Hardness/ExpansionTower.lean adapts
+Tower.lean and AffineTower.lean in CSLib Frontier under Apache 2.0.
+Copyright (c) 2026 Bolton Bailey and Samuel Schlesinger. All rights reserved.
+https://github.com/cslib-community/cslib-frontier/tree/f18cfe4f675c142f9502e3cc33191ad2d4212ee0/CslibFrontier/Foundations/Combinatorics/Expander
+The adaptation indexes the vertices at every level and separates the
+two preceding-level lookups used in one update. The size adjustment
+uses a direct count of crossing darts.
+
+The rotation table programs in DSA/Hardness/OccurrenceTime*.lean adapt
+the TowerTable implementation and its complexity proofs in CSLib Frontier
+under Apache 2.0. Copyright (c) 2026 Samuel Schlesinger. All rights reserved.
+https://github.com/cslib-community/cslib-frontier/tree/f18cfe4f675c142f9502e3cc33191ad2d4212ee0/CslibFrontier/Computability/Machines/Turing/MultiTape/Complexity/PolyTime/RotationMap
+The adaptation computes the indexed expander above and enumerates its
+incidence clauses in the same order as the mathematical construction.
+
+The files in DSA/NearLinear adapt the near-linear SAT reduction in
+CSLib Frontier under Apache 2.0. Copyright (c) 2026 Bolton Bailey,
+Erik Demaine and Samuel Schlesinger. All rights reserved.
+https://github.com/cslib-community/cslib-frontier/tree/80378d1ddb624069d77b04fe37379d6533dbf08a
+The files retain their individual credits. The adaptations add the
+fixed-tape and circuit proofs to the verifier in the pinned release,
+factor the quotient out of its product check, and isolate the circuit
+compiler and clause lemmas needed for the near-linear bound.
